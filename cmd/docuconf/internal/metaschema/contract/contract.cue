@@ -26,9 +26,11 @@ import (
 		// Application version the contract was exported from, e.g. a git SHA or semver.
 		appVersion?: string
 		generator: {
+			// "env-spec": converted from a Varlock .env.schema (docuconf
+			// varlock export), whatever the app is written in.
 			// "manual": written by hand, for an image no SDK built, such as a
 			// third-party image in a catalog (SPEC §8.1).
-			language: "go" | "typescript" | "ruby" | "dotnet" | "python" | "java" | "kotlin" | "rust" | "swift" | "elixir" | "gleam" | "cpp" | "php" | "cobol" | "manual"
+			language: "go" | "typescript" | "ruby" | "dotnet" | "python" | "java" | "kotlin" | "rust" | "swift" | "elixir" | "gleam" | "cpp" | "php" | "cobol" | "env-spec" | "manual"
 			sdk:      string
 			version:  string
 		}

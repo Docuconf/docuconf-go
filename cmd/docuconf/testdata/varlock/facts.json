@@ -1,0 +1,174 @@
+{
+  "currentEnv": "APP_ENV",
+  "items": [
+    {
+      "key": "APP_ENV",
+      "description": "Environment the service runs in.",
+      "type": {
+        "name": "enum",
+        "args": [
+          "development",
+          "staging",
+          "production"
+        ]
+      },
+      "dynamicType": false,
+      "required": true,
+      "sensitive": false,
+      "value": {
+        "value": "development"
+      },
+      "deprecated": false,
+      "links": []
+    },
+    {
+      "key": "PORT",
+      "description": "HTTP listen port.",
+      "type": {
+        "name": "port",
+        "args": [
+          {
+            "min": 1024
+          }
+        ]
+      },
+      "dynamicType": false,
+      "required": true,
+      "sensitive": false,
+      "value": {
+        "value": 8080
+      },
+      "deprecated": false,
+      "links": []
+    },
+    {
+      "key": "DATABASE_URL",
+      "description": "Postgres connection string for the orders database.",
+      "type": {
+        "name": "url",
+        "args": [
+          {
+            "allowedProtocols": [
+              "postgres",
+              "postgresql"
+            ]
+          }
+        ]
+      },
+      "dynamicType": false,
+      "required": true,
+      "sensitive": true,
+      "deprecated": false,
+      "links": []
+    },
+    {
+      "key": "ALLOWED_ORIGINS",
+      "description": "Origins allowed to call the API from a browser.",
+      "type": {
+        "name": "array",
+        "args": [
+          {
+            "element": {
+              "name": "url",
+              "args": []
+            },
+            "elementTypeName": "url"
+          }
+        ]
+      },
+      "dynamicType": false,
+      "required": true,
+      "sensitive": false,
+      "value": {
+        "value": [
+          "http://localhost:3000"
+        ]
+      },
+      "deprecated": false,
+      "links": []
+    },
+    {
+      "key": "REQUEST_TIMEOUT",
+      "description": "Time limit for handling one request.\n\nKeep it below the load balancer's own limit, or clients see its error\npage instead of ours.",
+      "type": {
+        "name": "duration",
+        "args": [
+          {
+            "min": "1s",
+            "max": "5m"
+          }
+        ]
+      },
+      "dynamicType": false,
+      "required": true,
+      "sensitive": false,
+      "value": {
+        "value": "30s"
+      },
+      "deprecated": false,
+      "links": []
+    },
+    {
+      "key": "RECEIPTS_ENABLED",
+      "description": "Whether to send receipts by email.",
+      "type": {
+        "name": "boolean",
+        "args": []
+      },
+      "dynamicType": false,
+      "required": true,
+      "sensitive": false,
+      "value": {
+        "value": false
+      },
+      "deprecated": false,
+      "links": []
+    },
+    {
+      "key": "RECEIPTS_FROM",
+      "description": "Address receipts are sent from.",
+      "type": {
+        "name": "email",
+        "args": []
+      },
+      "dynamicType": false,
+      "required": false,
+      "requiredIf": {
+        "fn": "ref",
+        "args": [
+          {
+            "value": "RECEIPTS_ENABLED"
+          }
+        ]
+      },
+      "sensitive": false,
+      "deprecated": false,
+      "links": []
+    },
+    {
+      "key": "PAYMENTS_KEY",
+      "description": "Key for the payment provider's API.",
+      "type": {
+        "name": "string",
+        "args": [
+          {
+            "startsWith": "sk_"
+          }
+        ]
+      },
+      "dynamicType": false,
+      "required": false,
+      "requiredIf": {
+        "fn": "forEnv",
+        "args": [
+          {
+            "value": "production"
+          }
+        ]
+      },
+      "sensitive": true,
+      "deprecated": false,
+      "links": []
+    }
+  ]
+}

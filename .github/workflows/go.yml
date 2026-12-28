@@ -115,6 +115,27 @@ jobs:
           DOCUCONF_SKIP_PULUMI_PYTHON: "1"
         run: go test -count=1 -v -run Pulumi .
 
+  # docuconf varlock: the example's contract is what its .env.schema
+  # exports, Varlock accepts and passes through what docuconf render writes,
+  # and every example contract's schema survives a round trip
+  # (cmd/docuconf/varlock_test.go). testdata/varlock pins Varlock.
+  varlock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.25"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: cmd/docuconf/testdata/varlock/package-lock.json
+      - working-directory: cmd/docuconf/testdata/varlock
+        run: npm ci --no-audit --no-fund
+      - working-directory: cmd/docuconf
+        run: go test -count=1 -v -run Varlock .
+
   # docuconf pulumi -lang go: the generated component passes go vet, renders
   # what docuconf render does for every render case, and rejects what vet
   # rejects, with the Pulumi Go SDK's mocks (cmd/docuconf/pulumi_go_test.go).

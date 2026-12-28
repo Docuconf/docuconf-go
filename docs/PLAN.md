@@ -24,10 +24,10 @@ Companion to [`spec/SPEC.md`](../spec/SPEC.md). This plan covers how to get from
 
 Two related projects are worth knowing for positioning:
 
-- **[Varlock / @env-spec](https://varlock.dev/env-spec/overview/)** puts a schema in `.env.schema` comments, aimed at local development and secrets hygiene.
+- **[Varlock / @env-spec](https://varlock.dev/env-spec/overview/)** puts a schema in `.env.schema` comments, and covers local development, secrets and boot. `docuconf varlock` converts between the two formats, so an app can use both without declaring anything twice.
 - **Spring's configuration metadata** is the closest existing idea to a contract, but it only covers Spring.
 
-docuconf's difference is the platform side: a contract tied to the image digest and checked by Crossplane before deploy. An `@env-spec` importer is a cheap way to win Varlock users later.
+docuconf's difference is the platform side: a contract tied to the image digest and checked by Crossplane before deploy.
 
 ## 3. What each SDK looks like
 

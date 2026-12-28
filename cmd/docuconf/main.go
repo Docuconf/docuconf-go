@@ -11,6 +11,8 @@
 //	docuconf check  -contract contract.cue
 //	docuconf exec   -contract contract.cue -- program [args...]
 //	docuconf docs   contract.cue [--format model|markdown|agents] [-o file | --check file]
+//	docuconf varlock export -name billing-api -o contract.cue
+//	docuconf varlock schema -contract contract.cue -o .env.schema
 //	docuconf diff   old.cue contract.cue [-accept PORT]
 //	docuconf push   -contract contract.cue registry.example.com/orders:1.4.0
 //	docuconf pull   registry.example.com/orders@sha256:... -o contract.cue
@@ -26,6 +28,10 @@
 // docs generates documentation from a contract: a docs model (a
 // versioned JSON document, spec section 14), and from the model Markdown
 // for developers or a rules file for AI agents.
+//
+// varlock export writes the contract of an app that declares its variables
+// in a Varlock .env.schema, and varlock schema writes a .env.schema from a
+// contract.
 //
 // check and exec validate the process environment and file inputs at
 // boot with the Go SDK's contract-first loader, for programs written in a
@@ -81,6 +87,8 @@ Usage:
   docuconf check  -contract <contract.cue> [-env-file .env]
   docuconf exec   -contract <contract.cue> [-env-file .env] [-no-defaults] -- <program> [args...]
   docuconf docs   <contract.cue | docs.json> [--format model|markdown|agents] [-o file | --check file]
+  docuconf varlock export [-path .] [-name <service>] [-o contract.cue | -check contract.cue]
+  docuconf varlock schema -contract <contract.cue> [-role <role>] [-o .env.schema | -check .env.schema]
   docuconf diff   <old contract> <new contract> [-accept INPUT,...] [-format text|json] [-all]
   docuconf push   [-contract contract.cue] <image>
   docuconf pull   <image> [-o contract.cue]
@@ -139,6 +147,8 @@ func run(args []string, stdout, stderr io.Writer) int {
 		err = runExec(args[1:], stdout, stderr)
 	case "docs":
 		err = runDocs(args[1:], stdout, stderr)
+	case "varlock":
+		err = runVarlock(args[1:], stdout, stderr)
 	case "conformance":
 		err = runConformance(args[1:], stdout, stderr)
 	case "help", "-h", "-help", "--help":

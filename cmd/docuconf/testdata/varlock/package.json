@@ -1,0 +1,7 @@
+{
+  "private": true,
+  "description": "The Varlock version the docuconf varlock tests run against (varlock_test.go).",
+  "dependencies": {
+    "varlock": "1.26.0"
+  }
+}
