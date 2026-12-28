@@ -113,7 +113,7 @@ A full example is in [`cue/examples/billing_contract.cue`](cue/examples/billing_
 |---|---|---|
 | `metadata.name` | yes | DNS label (`[a-z0-9-]`, at most 63 characters). Identifies the service. |
 | `metadata.appVersion` | no | The version or git SHA the contract was exported from. |
-| `metadata.generator.language` | yes | One of `go`, `typescript`, `ruby`, `dotnet`, `python`, `java`, `kotlin`, `rust`, `swift`, `elixir`, `gleam`, `cpp`, `php`, `cobol`, or `manual` for a contract written by hand (section 8.1). |
+| `metadata.generator.language` | yes | One of `go`, `typescript`, `ruby`, `dotnet`, `python`, `java`, `kotlin`, `rust`, `swift`, `elixir`, `gleam`, `cpp`, `php`, `cobol`, `env-spec` for a contract converted from a [Varlock](https://varlock.dev) `.env.schema` (`docuconf varlock export`), whatever language the app is written in, or `manual` for a contract written by hand (section 8.1). |
 | `metadata.generator.sdk`, `.version` | yes | The SDK package name and version, for debugging and compatibility. |
 
 ### 4.2 Variables

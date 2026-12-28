@@ -1,0 +1,10 @@
+# What the platform sets each variable to.
+APP_ENV: production
+ALLOWED_ORIGINS: [https://shop.example.com, https://admin.example.com]
+REQUEST_TIMEOUT: 60000 # milliseconds
+RECEIPTS_ENABLED: true
+RECEIPTS_FROM: receipts@shop.example.com
+DATABASE_URL:
+  secretKeyRef: {name: orders-db, key: url}
+PAYMENTS_KEY:
+  secretKeyRef: {name: orders-payments, key: key}

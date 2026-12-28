@@ -371,6 +371,25 @@ ENTRYPOINT ["docuconf", "exec", "-contract", "/etc/docuconf/contract.cue", "--",
 
 The checks are the SDK's: contract-first mode loads variables, files, profiles and overlays, and it reads `json`, `yaml` and `toml` config files and `pkcs12` keystores (not `jks`).
 
+### Apps that use Varlock: `docuconf varlock`
+
+[Varlock](https://varlock.dev) reads an app's variables from a `.env.schema` and checks them when the app starts. `docuconf varlock export` turns that file into a contract, so the platform can check its values before deploy as well. The app needs no docuconf SDK:
+
+```sh
+docuconf varlock export -name orders-api -o contract.cue
+docuconf varlock export -name orders-api -check contract.cue
+```
+
+The second command is for CI: it exits 1 with a diff when the committed contract is out of date.
+
+Export needs Varlock itself, from the app's `node_modules` or on `PATH`. It resolves no value, runs none of the schema's functions, never prints a sensitive value, and warns about each rule a contract cannot hold. [`examples/varlock`](examples/varlock) shows it end to end, with the full mapping.
+
+The other way round, `docuconf varlock schema` writes a `.env.schema` from any contract. An app that uses a docuconf SDK then gets Varlock's local tooling (secrets from a vault, leak scanning, a schema agents can read) without declaring its variables twice:
+
+```sh
+docuconf varlock schema -contract contract.cue -o .env.schema
+```
+
 ### Check in CI: the GitHub Action
 
 The repository is a GitHub Action ([action.yml](action.yml)) that runs `docuconf diff` and `docuconf vet` in a workflow, with one annotation per problem and the result in the job summary. In the app's repository, it holds a breaking contract change until someone acknowledges it, here with a pull request label:
@@ -417,7 +436,7 @@ The Go SDK supports every capability tag (`int64`, `json-schema`) and every tran
 ### More
 
 - [Contract specification](spec/SPEC.md), with its CUE meta-schema in [`spec/cue`](spec/cue)
-- Examples: [`examples/orders`](examples/orders), the service this README is taken from; [`examples/shop`](examples/shop), one image run as a web server and a worker, with roles, `requiredIf` and the `otel@1` fragment; and the [walkthrough](examples/walkthrough)
+- Examples: [`examples/orders`](examples/orders), the service this README is taken from; [`examples/shop`](examples/shop), one image run as a web server and a worker, with roles, `requiredIf` and the `otel@1` fragment; [`examples/varlock`](examples/varlock), a service that declares its variables for Varlock; and the [walkthrough](examples/walkthrough)
 - [Implementation plan](docs/PLAN.md) and [edge cases](docs/EDGE_CASES.md)
 - [Versioning and deprecation policy](docs/VERSIONING.md): spec stages, SDK versions and the move to `v1beta1`
 - [Security policy](SECURITY.md): how to report a vulnerability

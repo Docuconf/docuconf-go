@@ -126,6 +126,48 @@ jobs:
         run: |
           examples/shop/smoke.sh
 
+  # A service that declares its variables for Varlock, and the orders
+  # service's contract written as a schema for it. These are the READMEs'
+  # commands.
+  varlock:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version: "1.25"
+      - uses: actions/setup-node@v5
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: cmd/docuconf/testdata/varlock/package-lock.json
+      - name: Install the docuconf CLI
+        working-directory: cmd/docuconf
+        run: go install .
+      - name: Install Varlock
+        working-directory: cmd/docuconf/testdata/varlock
+        run: |
+          npm ci --no-audit --no-fund
+          echo "$PWD/node_modules/.bin" >> "$GITHUB_PATH"
+      - name: Contract is up to date
+        working-directory: examples/varlock
+        run: |
+          docuconf varlock export -name orders-api -check contract.cue
+          docuconf varlock export -name orders-api -o contract.cue
+          ../../scripts/check-generated.sh contract.cue
+          git checkout -- contract.cue
+      - name: The platform's values pass vet and render
+        working-directory: examples/varlock
+        run: |
+          docuconf vet -contract contract.cue -values deploy/values.yaml
+          docuconf render -contract contract.cue -values deploy/values.yaml
+      - name: Varlock reads the schema of the orders example's contract
+        working-directory: examples/orders
+        run: |
+          docuconf varlock schema -contract contract.cue -o .env.schema
+          DATABASE_URL=postgres://orders:pw@localhost:5432/orders varlock load
+          rm .env.schema
+
   # The orders service deployed from Terraform (deploy/terraform): the
   # committed module is what docuconf terraform generates from the
   # contract, and the plan passes docuconf lint. These are the README's

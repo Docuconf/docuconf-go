@@ -285,6 +285,14 @@ func listOrNone(prefix string, xs []string, suffix string) string {
 // writeUsingInCode is the section for a contract an SDK exported.
 func writeUsingInCode(b *strings.Builder, g Generator) {
 	b.WriteString("\n## Using this config in code\n\n")
+	if g.Language == "env-spec" {
+		// A Varlock schema's contract (docuconf varlock export).
+		fmt.Fprintf(b, "- The app declares these inputs in its `.env.schema`, which Varlock reads (this contract was exported by %s %s). The contract and the docs are generated from that file: edit the `.env.schema`, never the generated files.\n",
+			code(g.SDK), code(g.Version))
+		b.WriteString("- Run the app and its tools with `varlock run -- <command>`: Varlock validates every input at boot and fails with all problems listed. Read values through Varlock's typed module where the app has one.\n")
+		b.WriteString("- Descriptions and details below are the comments in the `.env.schema`.\n")
+		return
+	}
 	fmt.Fprintf(b, "- The app declares these inputs in its own code with a docuconf SDK (this contract was exported by %s %s, %s). The contract and the docs are generated from that declaration: edit the declaration, never the generated files.\n",
 		code(g.SDK), code(g.Version), g.Language)
 	b.WriteString("- Read configuration through the SDK's typed values, not by reading environment variables or files directly: the SDK validates every input at boot and fails with all problems listed.\n")
