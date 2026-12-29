@@ -70,3 +70,32 @@ Three things to know:
 - Varlock treats every variable as sensitive unless the schema says otherwise. Set `@defaultSensitive=false`, or the platform can set even `PORT` only from a Secret.
 - Values in `.env.production` and other environment files are not in the contract. The command warns when there are any.
 - Patterns must be RE2, so one with a lookaround or a backreference is an error.
+
+## The other way round: a schema from a contract
+
+An app that declares its variables with a docuconf SDK can have a `.env.schema` too, for Varlock's local tooling:
+
+```sh
+docuconf varlock schema -contract contract.cue -o .env.schema
+```
+
+Generate it again when the contract changes, and use `-check .env.schema` instead of `-o` in CI. Don't edit it: put local values, and the functions that fetch secrets, in `.env.local` or `.env`. A contract with roles also needs `-role`.
+
+A contract can say more than Varlock can check. The command prints a warning for each input this affects, and the app's SDK still checks all of it at boot:
+
+| In the contract | In the `.env.schema` |
+|---|---|
+| Files, certificates and keystores (`files`) | Left out |
+| `profiles` | Left out. The app still applies them |
+| A `list` with the `indexed` encoding (`NAME__0`, `NAME__1`) | Left out |
+| `json` with a schema | Checked to be a JSON object, but not against the schema. Any other JSON is a plain string |
+| `duration` | Checked for how it is written. `min` and `max` are checked only with the `seconds` encoding |
+| `url` with a `maxLength` | The length is not checked |
+| A `pattern` JavaScript would read differently, such as `\pL` | The pattern is not checked |
+| A default with a trailing backslash, or with both a line break and `\n` | The default is left out. The app still applies it |
+
+## Varlock versions
+
+CI tests both commands against Varlock 1.26.0, the version in [`testdata/varlock`](../../cmd/docuconf/testdata/varlock/package.json).
+
+`varlock schema` writes a file and does not run Varlock. `varlock export` does, and reads type options from Varlock's internals, because its public plugin API does not include them. A later version could change those. If an export fails after a Varlock upgrade, go back to the tested version and [open an issue](https://github.com/Docuconf/docuconf-go/issues).
