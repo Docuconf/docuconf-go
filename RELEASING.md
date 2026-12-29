@@ -33,7 +33,7 @@ Everything this repository publishes goes to GitHub:
 |---|---|---|
 | `cmd/docuconf/v*` | `cli-test` | The CLI's `gofmt`, build, vet and tests, as in `go.yml`. Both jobs below need it. |
 | `cmd/docuconf/v*` | `cli-binaries` | A GitHub Release with `docuconf_<version>_<os>_<arch>.tar.gz` (`.zip` on Windows) for linux, darwin and windows on amd64 and arm64, static (`CGO_ENABLED=0`), each with an SPDX SBOM (`<archive name>.spdx.json`), plus `SHA256SUMS` over all of them and its cosign signature `SHA256SUMS.sigstore.json`. |
-| `cmd/docuconf/v*` | `cli-image` | `ghcr.io/docuconf/docuconf:<version>` and `:latest`, for linux/amd64 and linux/arm64, built with buildx from `cmd/docuconf/Dockerfile` (a static binary on `gcr.io/distroless/static-debian12:nonroot`, at `/docuconf`). The image is signed with cosign, and its SPDX SBOM is attached as a signed cosign attestation. |
+| `cmd/docuconf/v*` | `cli-image` | `ghcr.io/docuconf/docuconf:<version>` and `:latest`, for linux/amd64 and linux/arm64, built with buildx from `cmd/docuconf/Dockerfile` (a static binary on `gcr.io/distroless/static-debian13:nonroot`, at `/docuconf`). The image is signed with cosign, and its SPDX SBOM is attached as a signed cosign attestation. |
 | `chart-v*` | `chart` | After the checks from `helm.yml`, `helm package` and `helm push` to `oci://ghcr.io/docuconf/charts` (so `oci://ghcr.io/docuconf/charts/docuconf`), and a GitHub Release with the chart `.tgz` and its `.sha256`. The OCI chart is signed with cosign. |
 
 All of it uses only the workflow's own `GITHUB_TOKEN` (`contents: write`, `packages: write`) and the job's GitHub OIDC
