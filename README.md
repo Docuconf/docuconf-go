@@ -390,6 +390,8 @@ The other way round, `docuconf varlock schema` writes a `.env.schema` from any c
 docuconf varlock schema -contract contract.cue -o .env.schema
 ```
 
+It warns about each input Varlock cannot declare or fully check, such as files and certificates; the example's README [lists them](examples/varlock/README.md#the-other-way-round-a-schema-from-a-contract). Both commands are tested against Varlock 1.26.0.
+
 ### Check in CI: the GitHub Action
 
 The repository is a GitHub Action ([action.yml](action.yml)) that runs `docuconf diff` and `docuconf vet` in a workflow, with one annotation per problem and the result in the job summary. In the app's repository, it holds a breaking contract change until someone acknowledges it, here with a pull request label:
