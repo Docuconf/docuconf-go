@@ -81,7 +81,7 @@ jobs:
           - repo: docuconf-php
             php: "8.3"
           - repo: docuconf-cobol
-            go: "1.25"
+            go: "1.26"
             apt: gnucobol3
     env:
       HAVE_APP: ${{ secrets.RELEASE_APP_ID != '' && secrets.RELEASE_APP_PRIVATE_KEY != '' }}
