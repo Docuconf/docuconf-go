@@ -93,7 +93,7 @@ func cueBinary(t *testing.T) string {
 	if _, err := os.Stat(p); err == nil {
 		return p
 	}
-	t.Skip("cue binary not found; install cuelang.org/go/cmd/cue@v0.18.1")
+	t.Skip("cue binary not found; install cuelang.org/go/cmd/cue@v0.17.1")
 	return ""
 }
 

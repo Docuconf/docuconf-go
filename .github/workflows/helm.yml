@@ -18,7 +18,7 @@ jobs:
       - uses: actions/setup-go@v6
         with:
           go-version: stable
-      - run: go install cuelang.org/go/cmd/cue@v0.18.1
+      - run: go install cuelang.org/go/cmd/cue@v0.17.1
       - run: go install ${{ matrix.helm }}@latest
       # The example chart's generated files must match what the CLI writes.
       - run: |

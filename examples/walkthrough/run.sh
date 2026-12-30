@@ -2,7 +2,7 @@
 # Regenerates every output in this walkthrough from config/config.go, and
 # checks the three platform paths agree:
 #   docuconf CLI (render), plain CUE (platform/deployment.cue) and Helm (chart/).
-# Needs go, cue (v0.18) and helm; python3 with PyYAML for the parity check.
+# Needs go, cue (v0.17) and helm; python3 with PyYAML for the parity check.
 set -euo pipefail
 here="$(cd "$(dirname "$0")" && pwd)"
 repo="$here/../.."

@@ -1,6 +1,7 @@
 package platform
 
 #TaxRates:
+
 	close({
 		// Rate used when a country is not listed
 		default!: >=0 & <=1

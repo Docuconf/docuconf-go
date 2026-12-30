@@ -370,5 +370,5 @@ before `helm upgrade` for those.
 ## Run it
 
 ```sh
-examples/walkthrough/run.sh      # needs go, cue v0.18, helm 3 or 4, python3 with PyYAML
+examples/walkthrough/run.sh      # needs go, cue v0.17, helm 3 or 4, python3 with PyYAML
 ```
