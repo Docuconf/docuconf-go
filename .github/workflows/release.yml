@@ -61,7 +61,7 @@ jobs:
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version: "1.27"
-      - run: go install cuelang.org/go/cmd/cue@v0.17.1
+      - run: go install cuelang.org/go/cmd/cue@v0.18.1
       - name: Version from the tag
         id: version
         run: |
@@ -230,7 +230,7 @@ jobs:
       - uses: actions/setup-go@924ae3a1cded613372ab5595356fb5720e22ba16 # v6.5.0
         with:
           go-version: stable
-      - run: go install cuelang.org/go/cmd/cue@v0.17.1
+      - run: go install cuelang.org/go/cmd/cue@v0.18.1
       - run: go install helm.sh/helm/v3/cmd/helm@latest
       - uses: sigstore/cosign-installer@6f9f17788090df1f26f669e9d70d6ae9567deba6 # v4.1.2
       - name: Check the tag matches Chart.yaml

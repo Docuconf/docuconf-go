@@ -35,7 +35,7 @@ concurrency:
 env:
   # "0": an SDK without scripts/conformance.sh on main is skipped with a warning. "1": it fails.
   REQUIRE_SCRIPT: "0"
-  CUE_VERSION: v0.17.1
+  CUE_VERSION: v0.18.1
 
 jobs:
   sdk:
