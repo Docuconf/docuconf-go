@@ -12,7 +12,7 @@ orders="$(cd "$e2e/../.." && pwd)"
 repo="$(cd "$orders/../.." && pwd)"
 cluster="${KIND_CLUSTER:-orders-e2e}"
 image="orders-api:e2e"
-cert_manager="${CERT_MANAGER_VERSION:-v1.19.1}"
+cert_manager="${CERT_MANAGER_VERSION:-v1.22.0}"
 
 tmp="$(mktemp -d)"
 created=""

@@ -51,7 +51,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.25"
+          go-version: "1.26"
       # The SDK's export test runs cue vet against the meta-schema.
       - run: go install cuelang.org/go/cmd/cue@v0.17.1
       - name: SDK
@@ -83,7 +83,7 @@ jobs:
         working-directory: cmd/docuconf
         run: |
           cat > "$RUNNER_TEMP/go.work" <<EOF
-          go 1.25.0
+          go 1.26.0
           use (
           	$GITHUB_WORKSPACE
           	$GITHUB_WORKSPACE/cmd/docuconf
@@ -101,7 +101,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.25"
+          go-version: "1.26"
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
@@ -125,7 +125,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.25"
+          go-version: "1.26"
       - uses: actions/setup-node@v5
         with:
           node-version: "22"
@@ -146,7 +146,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.25"
+          go-version: "1.26"
           cache-dependency-path: |
             cmd/docuconf/go.sum
             cmd/docuconf/testdata/pulumi-go/go.sum
@@ -164,7 +164,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.25"
+          go-version: "1.26"
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
@@ -190,7 +190,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-go@v6
         with:
-          go-version: "1.25"
+          go-version: "1.26"
       - if: matrix.tool == 'terraform'
         uses: hashicorp/setup-terraform@v4
         with:

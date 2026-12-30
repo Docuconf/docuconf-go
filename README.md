@@ -33,7 +33,7 @@ No version is tagged yet, so `@main` resolves to a pseudo-version. `go get githu
 go mod edit -replace github.com/docuconf/docuconf-go=../docuconf-go
 ```
 
-The platform side (`vet`, `render`, `helm`) and the docs generator (`docs`) are the `docuconf` CLI. It needs Go 1.25 because of CUE: `go install github.com/docuconf/docuconf-go/cmd/docuconf@main`.
+The platform side (`vet`, `render`, `helm`) and the docs generator (`docs`) are the `docuconf` CLI. It needs Go 1.26 because of its dependencies: `go install github.com/docuconf/docuconf-go/cmd/docuconf@main`.
 
 ## 2. Declare
 

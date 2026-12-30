@@ -25,21 +25,21 @@ step() { printf '\n== %s\n' "$*"; }
 step "Tools: docuconf, the functions and the crossplane CLI"
 (cd "$cli" && go build -o "$work/docuconf" .)
 (cd "$fn" && go build -o "$work/function-docuconf" .)
-GOBIN="$work" go install github.com/crossplane-contrib/function-go-templating@v0.13.2
-GOBIN="$work" go install github.com/crossplane/cli/v2/cmd/crossplane@v2.5.0
+GOBIN="$work" go install github.com/crossplane-contrib/function-go-templating@v0.13.4
+GOBIN="$work" go install github.com/crossplane/cli/v2/cmd/crossplane@v2.5.1
 # The CLI renders with Crossplane's own reconciler, from this binary rather
 # than its container, so that it reaches the functions on localhost.
 # Its module has replace directives, so it is built from its release
 # rather than with go install.
-git clone -q --depth 1 --branch v2.4.3 https://github.com/crossplane/crossplane "$work/crossplane-src" 2>/dev/null
+git clone -q --depth 1 --branch v2.5.0 https://github.com/crossplane/crossplane "$work/crossplane-src" 2>/dev/null
 mkdir -p "$work/core"
 (cd "$work/crossplane-src" && go build -o "$work/core/crossplane" ./cmd/crossplane)
 
 step "A registry with the orders image and its contract"
 docker run -d --name docuconf-demo-registry -p 5000:5000 registry:2 >/dev/null
 for _ in $(seq 1 30); do curl -fsS http://localhost:5000/v2/ >/dev/null 2>&1 && break; sleep 1; done
-docker pull -q busybox:1.36 >/dev/null
-docker tag busybox:1.36 localhost:5000/orders-api:2.3.0
+docker pull -q busybox:1.37 >/dev/null
+docker tag busybox:1.37 localhost:5000/orders-api:2.3.0
 docker push -q localhost:5000/orders-api:2.3.0 >/dev/null
 "$work/docuconf" push -contract "$cli/../../examples/orders/contract.cue" localhost:5000/orders-api:2.3.0
 
